@@ -26,7 +26,7 @@ function getRouteFromHash() {
   return hash.startsWith("/admin") ? "admin" : hash.startsWith("/auth") ? "auth" : "home";
 }
 
-function HomePage() {
+export function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />

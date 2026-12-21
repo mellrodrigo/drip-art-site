@@ -1,6 +1,6 @@
 import { Flame, Droplets, Wrench, Building2, ShowerHead, Search } from "lucide-react";
 
-const services = [
+export const services = [
   {
     icon: Flame,
     title: "Água Quente",
