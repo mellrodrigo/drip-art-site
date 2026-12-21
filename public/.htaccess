@@ -2,7 +2,7 @@
 # para quem pede "Accept: text/markdown".
 <IfModule mod_headers.c>
   <FilesMatch "^index\.html$">
-    Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header set Link '</llms.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
     Header append Vary "Accept"
   </FilesMatch>
 </IfModule>
