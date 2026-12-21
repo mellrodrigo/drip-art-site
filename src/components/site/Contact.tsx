@@ -31,7 +31,9 @@ export function Contact() {
           </div>
           <div className="flex flex-col items-center gap-2">
             <Mail className="h-5 w-5 text-[oklch(0.8_0.14_230)]" />
-            <span className="text-white/85">{siteConfig.email}</span>
+            <a href={`mailto:${siteConfig.email}`} className="text-white/85 hover:text-white">
+              {siteConfig.email}
+            </a>
           </div>
           <div className="flex flex-col items-center gap-2">
             <MapPin className="h-5 w-5 text-[oklch(0.8_0.14_230)]" />

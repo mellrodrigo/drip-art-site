@@ -1,0 +1,15 @@
+# Agentes de IA: aponta para o resumo em texto e entrega Markdown da página inicial
+# para quem pede "Accept: text/markdown".
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header append Vary "Accept"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [L]
+</IfModule>
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt

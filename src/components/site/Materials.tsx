@@ -1,4 +1,4 @@
-const materials = [
+export const materials = [
   { name: "PVC", desc: "Água fria e esgoto" },
   { name: "CPVC", desc: "Água quente" },
   { name: "PPR", desc: "Termofusão" },
