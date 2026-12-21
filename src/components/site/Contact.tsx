@@ -4,7 +4,10 @@ import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
 
 export function Contact() {
   return (
-    <section id="contato" className="relative overflow-hidden bg-gradient-hero py-20 text-steel-foreground md:py-28">
+    <section
+      id="contato"
+      className="relative overflow-hidden bg-gradient-hero py-20 text-steel-foreground md:py-28"
+    >
       <div className="mx-auto max-w-4xl px-4 text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">Precisa de um orçamento?</h2>
         <p className="mx-auto mt-4 max-w-xl text-white/80">

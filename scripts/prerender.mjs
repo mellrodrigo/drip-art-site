@@ -14,7 +14,8 @@ const hoje = new Date().toISOString().slice(0, 10);
 const ld = JSON.stringify(ssr.jsonLd()).replace(/</g, "\\u003c");
 const head = `<script type="application/ld+json">${ld}</script>`;
 let html = await readFile(resolve(dist, "index.html"), "utf8");
-if (!html.includes("<!--app-html-->")) throw new Error("dist/index.html sem o marcador <!--app-html-->");
+if (!html.includes("<!--app-html-->"))
+  throw new Error("dist/index.html sem o marcador <!--app-html-->");
 html = html.replace("<!--app-html-->", ssr.renderHome()).replace("<!--app-head-->", head);
 await writeFile(resolve(dist, "index.html"), html);
 
@@ -27,7 +28,17 @@ await writeFile(
 );
 await writeFile(
   resolve(dist, "robots.txt"),
-  ["User-agent: *", "Allow: /", "", "Disallow: /admin", "Disallow: /auth", "Content-Signal: search=yes, ai-input=yes, ai-train=yes", "", `Sitemap: ${url}/sitemap.xml`, ""].join("\n"),
+  [
+    "User-agent: *",
+    "Allow: /",
+    "",
+    "Disallow: /admin",
+    "Disallow: /auth",
+    "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
+    "",
+    `Sitemap: ${url}/sitemap.xml`,
+    "",
+  ].join("\n"),
 );
 await rm(resolve(root, ".ssr"), { recursive: true, force: true });
 console.log("prerender: index.html, llms.txt, index.md, sitemap.xml e robots.txt gerados");
